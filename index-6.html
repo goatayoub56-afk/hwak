@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawak Cafe | هواك كافيه — Specialty Coffee</title>
+<meta name="description" content="Hawak Cafe - Erbil Dream City - Specialty Coffee Since 2021">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@300;400;500;600;700;800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0F3D2E;
+    --green-deep:#0A2A20;
+    --gold:#D4B96A;
+    --gold-soft:#E8D9A8;
+    --cream:#F3EEE2;
+    --grey:#9AAFA4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--green-deep);
+    color:var(--cream);
+    font-family:'Tajawal', sans-serif;
+    line-height:1.7;
+  }
+  a{color:inherit; text-decoration:none;}
+  .jost{font-family:'Jost', sans-serif;}
+  .display{font-family:'Aref Ruqaa', serif;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important;}
+  }
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,42,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(212,185,106,0.15);
+    padding:18px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo-mark{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    font-size:1.5rem;
+    color:var(--gold);
+  }
+  .logo-word{
+    font-family:'Jost', sans-serif;
+    font-size:0.72rem;
+    letter-spacing:3px;
+    color:var(--grey);
+    text-transform:uppercase;
+  }
+  .order-btn{
+    background:var(--gold);
+    color:var(--green-deep);
+    padding:11px 24px;
+    border-radius:2px;
+    font-size:0.85rem;
+    font-weight:700;
+    transition:background 0.3s;
+  }
+  .order-btn:hover{background:var(--gold-soft);}
+
+  /* Hero with steam */
+  .hero{
+    min-height:88vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 6%;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(212,185,106,0.08) 0%, transparent 55%),
+      var(--green-deep);
+  }
+  .steam{
+    position:absolute;
+    bottom:52%;
+    display:flex;
+    gap:26px;
+    z-index:1;
+    opacity:0.5;
+  }
+  .wisp{
+    width:2px;
+    height:90px;
+    background:linear-gradient(to top, transparent, rgba(232,217,168,0.5), transparent);
+    border-radius:2px;
+    animation:rise-fade 5s ease-in-out infinite;
+    transform-origin:bottom;
+  }
+  .wisp:nth-child(1){animation-delay:0s;}
+  .wisp:nth-child(2){animation-delay:1.2s; height:110px;}
+  .wisp:nth-child(3){animation-delay:2.4s;}
+  @keyframes rise-fade{
+    0%{transform:translateY(0) scaleY(0.6) skewX(0deg); opacity:0;}
+    30%{opacity:0.7;}
+    100%{transform:translateY(-80px) scaleY(1.3) skewX(6deg); opacity:0;}
+  }
+
+  .hero-eyebrow{
+    font-family:'Jost', sans-serif;
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    margin-bottom:26px;
+    position:relative; z-index:2;
+  }
+  .hero h1{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    font-size:clamp(3.2rem, 9vw, 6.5rem);
+    color:var(--cream);
+    line-height:1;
+    position:relative; z-index:2;
+  }
+  .hero .sub{
+    font-family:'Jost', sans-serif;
+    font-size:0.95rem;
+    letter-spacing:2px;
+    color:var(--grey);
+    margin-top:18px;
+    position:relative; z-index:2;
+  }
+  .hero p{
+    max-width:460px;
+    margin:26px auto 0;
+    color:var(--grey);
+    position:relative; z-index:2;
+  }
+  .hero-ctas{
+    margin-top:36px;
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+    position:relative; z-index:2;
+  }
+  .btn{
+    padding:14px 30px;
+    border-radius:2px;
+    font-weight:700;
+    font-size:0.9rem;
+    transition:transform 0.25s ease;
+  }
+  .btn-gold{background:var(--gold); color:var(--green-deep);}
+  .btn-gold:hover{transform:translateY(-3px);}
+  .btn-line{border:1.5px solid var(--gold-soft); color:var(--cream);}
+  .btn-line:hover{background:rgba(212,185,106,0.1);}
+
+  /* Info strip */
+  .info-strip{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    flex-wrap:wrap;
+    padding:26px 6%;
+    border-top:1px solid rgba(212,185,106,0.15);
+    border-bottom:1px solid rgba(212,185,106,0.15);
+    text-align:center;
+  }
+  .info-strip div{
+    font-family:'Jost', sans-serif;
+    font-size:0.8rem;
+    color:var(--grey);
+    letter-spacing:0.5px;
+  }
+  .info-strip div b{
+    display:block;
+    color:var(--gold-soft);
+    font-size:0.85rem;
+    margin-bottom:2px;
+    font-weight:600;
+  }
+
+  /* Menu section */
+  section.block{
+    padding:90px 6%;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .block-head{
+    text-align:center;
+    margin-bottom:56px;
+  }
+  .block-head span{
+    font-family:'Jost', sans-serif;
+    color:var(--gold);
+    letter-spacing:3px;
+    font-size:0.75rem;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:14px;
+  }
+  .block-head h2{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(2rem, 4vw, 3rem);
+    color:var(--cream);
+  }
+
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:1px;
+    background:rgba(212,185,106,0.15);
+    border:1px solid rgba(212,185,106,0.15);
+  }
+  .menu-card{
+    background:var(--green-deep);
+    padding:36px 26px;
+    text-align:center;
+    transition:background 0.35s ease;
+  }
+  .menu-card:hover{background:#0d3226;}
+  .cup{
+    width:54px; height:54px;
+    margin:0 auto 20px;
+    border-radius:0 0 18px 18px;
+    background:linear-gradient(160deg, var(--gold-soft), var(--gold));
+    position:relative;
+  }
+  .cup::before{
+    content:'';
+    position:absolute;
+    top:-6px; left:6px; right:6px;
+    height:8px;
+    border-radius:4px;
+    background:var(--gold-soft);
+  }
+  .menu-card h3{
+    font-family:'Jost', sans-serif;
+    font-size:0.95rem;
+    letter-spacing:1px;
+    color:var(--cream);
+    font-weight:500;
+  }
+
+  /* Story */
+  .story{
+    background:var(--green);
+    border-radius:6px;
+    padding:60px 8%;
+    text-align:center;
+    max-width:760px;
+    margin:0 auto;
+  }
+  .story .display{
+    font-size:1.7rem;
+    color:var(--gold-soft);
+    line-height:1.6;
+  }
+  .story p.by{
+    margin-top:20px;
+    color:var(--grey);
+    font-family:'Jost', sans-serif;
+    font-size:0.78rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+  }
+
+  /* Delivery */
+  .delivery-strip{
+    text-align:center;
+  }
+  .delivery-apps{
+    display:flex;
+    gap:16px;
+    justify-content:center;
+    margin-top:30px;
+    flex-wrap:wrap;
+  }
+  .delivery-apps a{
+    background:var(--green);
+    border:1px solid rgba(212,185,106,0.2);
+    padding:16px 34px;
+    border-radius:4px;
+    font-family:'Jost', sans-serif;
+    font-weight:600;
+    letter-spacing:1px;
+    transition:border-color 0.3s;
+  }
+  .delivery-apps a:hover{border-color:var(--gold);}
+
+  /* Footer */
+  footer{
+    text-align:center;
+    padding:50px 6% 34px;
+    border-top:1px solid rgba(212,185,106,0.15);
+  }
+  footer .logo{justify-content:center; margin-bottom:16px;}
+  footer p{
+    color:var(--grey);
+    font-size:0.78rem;
+    font-family:'Jost', sans-serif;
+    letter-spacing:0.5px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-mark">هواك</span>
+    <span class="logo-word">Hawak Cafe</span>
+  </div>
+  <a href="#delivery" class="order-btn">اطلب الآن</a>
+</header>
+
+<section class="hero">
+  <div class="steam">
+    <div class="wisp"></div>
+    <div class="wisp"></div>
+    <div class="wisp"></div>
+  </div>
+  <span class="hero-eyebrow">Specialty Coffee Since 2021</span>
+  <h1>هواك</h1>
+  <span class="sub jost">WE CARE ABOUT YOUR MOOD</span>
+  <p>تجربة قهوة مختصة بروح هادئة — من أول رشفة سبانش لاتيه لين آخر لحظة بمكانكم المفضل بأربيل.</p>
+  <div class="hero-ctas">
+    <a href="#menu" class="btn btn-gold">تصفح المنيو</a>
+    <a href="#delivery" class="btn btn-line">اطلب توصيل</a>
+  </div>
+</section>
+
+<div class="info-strip jost">
+  <div><b>📍 الموقع</b>Dream City, Erbil</div>
+  <div><b>🕐 الدوام</b>08:00 AM – 01:00 AM</div>
+  <div><b>☕ التخصص</b>Specialty Coffee</div>
+</div>
+
+<section class="block" id="menu">
+  <div class="block-head">
+    <span>Best Selling</span>
+    <h2>الأكثر طلباً</h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card"><div class="cup"></div><h3>Spanish Latte</h3></div>
+    <div class="menu-card"><div class="cup"></div><h3>Dolce de Leche</h3></div>
+    <div class="menu-card"><div class="cup"></div><h3>Hawak Latte</h3></div>
+    <div class="menu-card"><div class="cup"></div><h3>Pistachio</h3></div>
+    <div class="menu-card"><div class="cup"></div><h3>Hawak M.SH</h3></div>
+    <div class="menu-card"><div class="cup"></div><h3>Chemex</h3></div>
+    <div class="menu-card"><div class="cup"></div><h3>Mix Litchi</h3></div>
+    <div class="menu-card"><div class="cup"></div><h3>San Sebastian</h3></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="story">
+    <p class="display">"مو بس قهوة نقدملها — إحنا نهتم بمزاجك من أول ما تدخل الباب."</p>
+    <p class="by">Hawak Cafe · Est. 2021</p>
+  </div>
+</section>
+
+<section class="block delivery-strip" id="delivery">
+  <div class="block-head">
+    <span>Order Now</span>
+    <h2>اختر تطبيق التوصيل</h2>
+  </div>
+  <div class="delivery-apps">
+    <a href="#">talabat</a>
+    <a href="#">toters</a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">
+    <span class="logo-mark">هواك</span>
+    <span class="logo-word">Hawak Cafe</span>
+  </div>
+  <p>Dream City — front of Choueifat School, Erbil, Iraq · @hawakcafe</p>
+  <p style="margin-top:10px;">© 2026 Hawak Cafe — نموذج أولي مصمم بواسطة DFP</p>
+</footer>
+
+</body>
+</html>
